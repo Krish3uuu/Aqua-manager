@@ -51,6 +51,41 @@
                     <i data-lucide="shopping-cart" class="w-4 h-4"></i> Purchases
                 </a>
                 @endif
+                @if(auth()->user()?->hasPermission('production.manage'))
+                <a href="{{ route('production.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('production.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="factory" class="w-4 h-4"></i> Production
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('sales.view'))
+                <a href="{{ route('sales.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('sales.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="receipt" class="w-4 h-4"></i> Sales Invoices
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('payments.manage'))
+                <a href="{{ route('payments.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('payments.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="wallet" class="w-4 h-4"></i> Payments
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('inventory.manage'))
+                <a href="{{ route('jars.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('jars.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="droplets" class="w-4 h-4"></i> Jar Management
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('expenses.view'))
+                <a href="{{ route('expenses.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('expenses.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="banknote" class="w-4 h-4"></i> Expenses
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('reports.pnl'))
+                <a href="{{ route('reports.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('reports.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Accounts &amp; Reports
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('users.manage'))
+                <a href="{{ route('users.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('users.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="user-check" class="w-4 h-4"></i> Users &amp; Accountant
+                </a>
+                @endif
                 @if(auth()->user()?->hasPermission('settings.manage'))
                 <a href="{{ route('onboarding.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('onboarding.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
                     <i data-lucide="settings" class="w-4 h-4"></i> Business Setup &amp; Settings

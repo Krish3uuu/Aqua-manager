@@ -31,9 +31,29 @@
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
                 </a>
+                @if(auth()->user()?->hasPermission('customers.manage'))
+                <a href="{{ route('customers.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('customers.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="users" class="w-4 h-4"></i> Customers
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('inventory.manage'))
+                <a href="{{ route('products.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('products.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="package" class="w-4 h-4"></i> Products &amp; Materials
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('suppliers.manage'))
+                <a href="{{ route('suppliers.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('suppliers.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="truck" class="w-4 h-4"></i> Suppliers
+                </a>
+                @endif
+                @if(auth()->user()?->hasPermission('purchases.create'))
+                <a href="{{ route('purchases.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('purchases.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i> Purchases
+                </a>
+                @endif
                 @if(auth()->user()?->hasPermission('settings.manage'))
                 <a href="{{ route('onboarding.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('onboarding.*') ? 'bg-sky-50 text-sky-700 font-medium' : 'text-slate-700 hover:bg-slate-100' }}">
-                    <i data-lucide="settings" class="w-4 h-4"></i> Business Setup & Settings
+                    <i data-lucide="settings" class="w-4 h-4"></i> Business Setup &amp; Settings
                 </a>
                 @endif
             </nav>

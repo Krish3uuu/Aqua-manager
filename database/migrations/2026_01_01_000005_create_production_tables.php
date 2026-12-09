@@ -32,7 +32,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('organization_id')->constrained()->cascadeOnDelete();
             $table->foreignId('product_id')->constrained();
-            $table->foreignId('bill_of_material_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('bill_of_material_id')->nullable()->constrained('bills_of_materials')->nullOnDelete();
             $table->foreignId('warehouse_id')->constrained();
             $table->string('batch_number', 80);
             $table->date('production_date');
